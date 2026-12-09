@@ -43,3 +43,5 @@ Index 16 is the center voxel. The local plane offset is (index − 16) / 16. The
 ![Spanish controls and restored sagittal view](docs/images/sagittal-es.png)
 
 See the [migration exercise](docs/migration.md) and [interview guide](docs/interview.md). The screenshots are from local browser tests. The repository contains a local demonstration; it provides no hosted clinical service.
+## Synthetic floor-layout exercise
+Open /examples/layout/ in the local Vite server. The TypeScript example divides a 12 by 6 metre footprint into equal rectangular rooms, samples their 3 metre walls, and deduplicates shared samples. A Three.js point buffer supports height clipping and ray-based picking of the visible coordinates. It demonstrates geometry and interaction on synthetic points. It has no CAD importer or real survey data. Run npm run test:browser to exercise partitions, clipping boundaries and picking.
