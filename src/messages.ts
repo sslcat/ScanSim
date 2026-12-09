@@ -1,0 +1,4 @@
+export default {
+ en:{axis:'Slice orientation',position:'Slice offset',caption:'Synthetic imaging simulator',axial:'Axial',coronal:'Coronal',sagittal:'Sagittal',orbit:'Drag to orbit. Scroll to zoom.',offline:'WebGL is unavailable.',missing:'Slice service unavailable.',ready:'Synthetic slice loaded',preset:'Preset name',save:'Save preset',saved:'Saved views',failed:'Preset service unavailable',view:'Scanner view'},
+ es:{axis:'Orientación del corte',position:'Posición del corte',caption:'Simulador de imágenes sintéticas',axial:'Axial',coronal:'Coronal',sagittal:'Sagital',orbit:'Arrastre para girar. Desplace para ampliar.',offline:'WebGL no está disponible.',missing:'Servicio de cortes no disponible.',ready:'Corte sintético cargado',preset:'Nombre de la vista',save:'Guardar vista',saved:'Vistas guardadas',failed:'Servicio de vistas no disponible',view:'Vista del escáner'}
+}

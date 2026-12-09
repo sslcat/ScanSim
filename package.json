@@ -1,0 +1,35 @@
+{
+  "name": "scansim",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "api": "node server/index.cjs",
+    "test": "jest --runInBand --testMatch **/server/*.test.cjs",
+    "migrate": "prisma migrate deploy",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "express": "^5.1.0",
+    "three": "^0.180.0",
+    "vue": "^3.5.0",
+    "vue-i18n": "^11.1.0",
+    "vuetify": "^3.8.0",
+    "vuex": "^4.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "jest": "^30.0.0",
+    "prisma": "^6.19.0",
+    "supertest": "^7.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vue2": "npm:vue@^2.7.16"
+  },
+  "overrides": {
+    "effect": "3.22.6",
+    "deepmerge-ts": "8.0.2"
+  }
+}
