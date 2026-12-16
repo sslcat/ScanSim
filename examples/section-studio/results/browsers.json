@@ -1,0 +1,36 @@
+[
+  {
+    "version": "159.0.8154.59",
+    "name": "chrome",
+    "webgl2": true,
+    "meshPick": true,
+    "editor": true,
+    "feedback": true,
+    "staleIgnored": true,
+    "failedRequestRetried": true,
+    "reviewEntries": 4,
+    "replay": true,
+    "narrowWidth": 390,
+    "contextLossExercised": true,
+    "invalidScoreRejected": 422,
+    "unexpected": [],
+    "pageErrors": []
+  },
+  {
+    "version": "162.0",
+    "name": "firefox",
+    "webgl2": true,
+    "meshPick": true,
+    "editor": true,
+    "feedback": true,
+    "staleIgnored": true,
+    "failedRequestRetried": true,
+    "reviewEntries": 4,
+    "replay": true,
+    "narrowWidth": 390,
+    "contextLossExercised": true,
+    "invalidScoreRejected": 422,
+    "unexpected": [],
+    "pageErrors": []
+  }
+]

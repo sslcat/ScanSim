@@ -21,9 +21,12 @@ export function sampleLayout(bays: number, spacing = 0.25): Float32Array {
   return Float32Array.from(points)
 }
 export function clipAtHeight(points:Float32Array,height:number):Float32Array {
+  if(points.length%3!==0 || !Number.isFinite(height)) {
+    throw new RangeError("Expected complete XYZ points and a finite clipping height.")
+  }
   const visible:number[]=[]
   for(let i=0;i<points.length;i+=3) {
-    if(points[i+1]<=height) visible.push(points[i],points[i+1],points[i+2])
+    if(points[i+1]! <= height) visible.push(points[i]!,points[i+1]!,points[i+2]!)
   }
   return Float32Array.from(visible)
 }
