@@ -4,7 +4,7 @@ I wanted to know how a text editor, a 3D model and an exercise score could agree
 
 ![Chrome showing the live 3D view, inspector, synchronized source and a successful check](results/chrome-practice.png)
 
-The three activities use synthetic geometry. The project is a programming and interaction design exercise. It has no participant accounts, clinical purpose, norming data or claims about learning outcomes. Codex assisted with the implementation, browser checks, benchmarks, screenshots and documentation.
+The three activities use synthetic geometry. The project is a programming and interaction design exercise. It has no participant accounts, clinical purpose, norming data or claims about learning outcomes.
 
 ## Try it locally
 

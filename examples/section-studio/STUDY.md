@@ -1,8 +1,8 @@
 # Understanding Section Studio
 
-I built this example with Codex assistance to investigate a problem in interactive software. How can a text editor, a graphical model and an asynchronous checker keep describing the same work? The activity uses invented blocks. It measures whether a plane intersects a requested set of blocks. It does not measure aptitude, diagnose anything or validate an assessment.
+This example explores a problem in interactive software. How can a text editor, a graphical model and an asynchronous checker keep describing the same work? The activity uses invented blocks. It measures whether a plane intersects a requested set of blocks. It does not measure aptitude, diagnose anything or validate an assessment.
 
-Codex helped implement the example, collect local timings and design and run the checks. Before discussing it, run the exercise, change a rule yourself, explain the failure in a test and fix it. Describe your own contribution accurately.
+Before discussing it, run the exercise, change a rule yourself, explain the failure in a test and fix it. Describe your own contribution accurately.
 
 ## Start with a paper example
 
