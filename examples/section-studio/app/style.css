@@ -106,3 +106,9 @@ footer{margin:17px 3px 25px;font-size:12px}
   .tool{padding:14px}
   .cm-content{font-size:12px}
 }
+.saved{border-top:1px solid #cfdee6;background:#f7fbfc;padding-bottom:8px}
+.saved p{margin:0 20px 15px}
+.saved .primary{margin:0 20px 15px}
+.saved [role=status]{font-size:14px;color:#18594c}
+.saved .row{flex-wrap:wrap;gap:6px}
+@media(max-width:680px){.saved [role=status]{display:block;margin:0 20px 12px}}

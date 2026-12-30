@@ -35,11 +35,59 @@ The commands start their own temporary loopback server and close it on completio
 2. Click the orange solid. Its line in CodeMirror and its row in the inspector become active. Select another block through the source or keyboard-accessible inspector. Drag to orbit.
 3. Set the height to 141 cm using the slider or edit the slice line. Check the answer. Visit **Isolation**, then return to see the previous draft.
 4. Change a block coordinate. The preview updates, while scoring pauses until the original arrangement is restored. An invalid line pauses the preview and shows the line number.
-5. Open **Review** to replay an earlier attempt. Replay replaces the draft for that exercise. The session retains at most 30 attempts and keeps solved status separately. A reload starts over.
+5. Open **Review** to replay an earlier attempt. Replay replaces the draft for that exercise. The session retains at most 30 attempts and keeps solved status separately. Reloading resets both. To revisit a cut after a reload, enable the [local archive](#local-archive).
 
 ![Firefox showing four real checks and replay controls](results/firefox-history.png)
 
 [Small-screen capture at 390 pixels](results/chrome-narrow.png) · [Interview and debugging workshop](STUDY.md)
+
+## Local archive
+
+I wanted to reopen a useful cross section after a refresh without storing a person's editor buffer. An exercise and an integer height uniquely describe the view. The server can reconstruct the geometry and score it again.
+
+![A saved 141 cm cut replayed in Chrome](results/archive-replay.png)
+
+The feature is off by default. Use dedicated, local test instances bound to loopback. Start MongoDB on a port such as 27017 and, optionally, a Redis-compatible cache on 6379. Keep the web process on loopback too. The app uses the **scansim_studio** database, **slices_v1** collection and a **section-studio:v1:** cache prefix. Avoid sharing a cache between different databases. These services are for a trusted development machine.
+
+```powershell
+# After npm ci and npm run build
+$env:SCANSIM_MONGO_PORT = "27017"
+$env:SCANSIM_CACHE_PORT = "6379"  # omit for MongoDB only
+npm start
+```
+
+Move the Overlap plane to 141 cm and choose **Check slice**. In **Review**, save the last check. Reload, return to **Review**, then choose **Open** twice, returning to Review between opens. A cold lookup reads MongoDB. A warm lookup can use the cache for up to 120 seconds. Neither replay awards credit. The list shows the 12 most recently created unique positions. Saving an earlier position again leaves its original timestamp intact.
+
+![A live save and two other positions in the archive](results/archive-library.png)
+
+```mermaid
+flowchart LR
+    View[Review tab] -->|PUT preset and height| Route[Local Next.js route]
+    Route -->|Idempotent upsert or latest list| DB[(MongoDB)]
+    View -->|GET one position| Route
+    Route -->|Lookup| Cache[(Garnet)]
+    Cache -->|Miss or unavailable| DB
+    DB -->|Fill on miss| Cache
+    Route -->|Recompute cuts| View
+```
+
+The [route](app/api/v1/slices/route.ts) accepts an empty PUT to `/api/v1/slices?lesson=overlap&height=141`. A new key returns 201 and a repeat returns 200. GET on the same URL replays the slice. GET without parameters reads the latest list directly from MongoDB. A versioned, unique key and a single-document upsert handle concurrent writes. Each record contains only that key, the preset, height and first save time. [Replay](lib/slices.ts) derives results from the original geometry even on a cache hit. If the database is reset or presets change, clear the dedicated test cache or bump the namespace and collection version before reuse.
+
+### Reproduce the storage checks
+
+I used Node 24.22.2, MongoDB Community 8.0.40, Microsoft Garnet 2.2.15 and Chrome 159 on Windows. These database servers are external prerequisites for this check. The MongoDB Node driver uses Apache-2.0 and the Redis client uses MIT. No server binaries or database files ship with the example.
+
+```powershell
+# Set these paths to your local executables. No running database is needed.
+$env:MONGOD_BIN = (Get-Command mongod).Source
+$env:GARNET_BIN = (Get-Command GarnetServer).Source
+npm run check
+npm test
+npm run build
+npm run archive
+```
+
+The [live test](tests/archive-live.ts) launches both processes with fresh data on temporary loopback ports, checks the database independently, opens Chrome and stops the temporary processes. Scratch data and logs stay in the ignored scratch directory. The [recorded run](results/archive.json) produced one new document and 15 repeat responses from 16 simultaneous saves. Chrome restored the 141 cm selection after a reload. With Garnet stopped, the same lookup fell back to MongoDB. This verifies behavior in a local failure scenario. It gives no throughput or production durability estimate. The cache ran on Garnet using the Redis protocol. A separate Redis server was not tested.
 
 ## Data flow
 
@@ -78,11 +126,11 @@ The floor is 12 by 6 metres. Every square footprint is two metres wide. Position
 
 The browser sends the exercise slug, source and revision. The [route](app/api/score/route.ts) accepts bounded JSON. The server checks the original block arrangement and bay count independently of the submitted height. Comments and ordering do not change the geometry. A client-provided score is rejected. The [reducer](lib/workspace.ts) commits feedback only to the matching request. Edits cancel pending work and move to another revision. No source is written to storage. Use only the supplied fictional examples.
 
-This is a local practice tool. Answers are intentionally discoverable. It has no test integrity, authentication or durable history features. Review history lives in the active React session. On context loss the elevation projects the blocks along one axis, which can hide depth. The inspector remains available.
+This is a local practice tool. Answers are intentionally discoverable. It has no test integrity or user authentication. Review history lives in the active React session. With the optional archive enabled, people sharing a local instance can see the same saved positions. On context loss the elevation projects the blocks along one axis, which can hide depth. The inspector remains available.
 
 ## Verification and measurements
 
-The [30 automated tests](tests/studio.test.ts) include all 903 integer-height and activity combinations checked against three independently calculated intervals. The [browser run](results/browsers.json) exercised a mesh click, source navigation, invalid edits, keyboard movement, switching files during scoring, network failure and retry, replay, mobile layout, WebGL context loss and invalid input in Chrome 159 and Firefox 162. Both browsers ran locally through Playwright.
+The 35 automated tests cover [the studio](tests/studio.test.ts) and [slice storage](tests/slices.test.ts). They include all 903 integer-height and activity combinations checked against three independently calculated intervals. The [browser run](results/browsers.json) exercised a mesh click, source navigation, invalid edits, keyboard movement, switching files during scoring, network failure and retry, replay, mobile layout, WebGL context loss and invalid input in Chrome 159 and Firefox 162. Both browsers ran locally through Playwright.
 
 I compared resampling every wall on every move with caching the eight possible input layouts and clipping at the requested height. Before timing, both paths produced identical XYZ arrays for 120 cases. Windows 11, Intel Core Ultra 5 225U, Node 24.22.2, Next.js 16.5.2, Three.js 0.187.0. [Raw observations](results/benchmark.json) and [benchmark script](tests/benchmark.ts).
 

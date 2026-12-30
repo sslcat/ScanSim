@@ -6,6 +6,7 @@ import {lessons,type ResponseBody} from "../lib/lessons.ts";
 import {fresh,file,canReview,update} from "../lib/workspace.ts";
 import {Source} from "./Source";
 import {World,colors} from "./World";
+import {Saved} from "./Saved";
 
 const labelText=(x:Label[])=>x.length?x.join(" + "):"none";
 const fill=(id:Label)=>({backgroundColor:colors[id]});
@@ -13,6 +14,7 @@ const fill=(id:Label)=>({backgroundColor:colors[id]});
 export default function Studio(){
   const [s,dispatch]=useReducer(update,undefined,fresh);
   const [panel,setPanel]=useState<"practice"|"review">("practice");
+  const [opened,setOpened]=useState<{path:string;revision:number}>();
   const source=file(s),lesson=lessons[s.index]!;
   const compiled=parse(source);
   const scene=compiled.ok?compiled.scene:null;
@@ -88,6 +90,7 @@ export default function Studio(){
                   onClick={check}>{s.pending?"Checking…":answer?"Checked":"Check slice"}</button>
               </div>
               <div role="status" className={"tip "+(answer?.correct?"yes":"")}>
+                {opened?.revision===s.revision&&!answer&&<strong>Replayed via {opened.path}. </strong>}
                 {s.error||(!unchanged?"Layout changed. Restore the exercise to check your answer.":
                   s.pending?"Checking the current revision…":answer?
                     (answer.correct?"Correct. You cut through "+labelText(answer.intersected)+" only.":
@@ -139,6 +142,10 @@ export default function Studio(){
           </div>;
         })}
         <p>Replay replaces the current draft of that exercise. Rechecking records a new attempt.</p>
+        <Saved last={current} restore={(item,path)=>{
+          setOpened({path,revision:s.revision+1});
+          dispatch({type:"restore",item});setPanel("practice")
+        }}/>
       </section>}
       <footer><span>ScanSim · Synthetic geometry lab</span><span>Local practice only · No participant data saved</span></footer>
     </main>

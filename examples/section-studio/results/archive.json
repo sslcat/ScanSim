@@ -1,0 +1,17 @@
+{
+  "node": "v24.22.2",
+  "chrome": "159.0.8154.113",
+  "simultaneousPuts": 16,
+  "created": 1,
+  "repeated": 15,
+  "uniqueAfterBurst": 1,
+  "paths": [
+    "MongoDB",
+    "Cache",
+    "MongoDB (cache unavailable)"
+  ],
+  "replayAfterRefresh": 141,
+  "pageErrors": [],
+  "stored": 13,
+  "recent": 12
+}

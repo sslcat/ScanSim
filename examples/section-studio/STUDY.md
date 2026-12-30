@@ -1,5 +1,35 @@
 # Understanding Section Studio
 
+## Saving and reopening a cut
+
+A bookmark describes where to look. A score describes what happened there. The archive preserves the bookmark so a user can try again after reloading. It deliberately leaves the score and solved flags out of the database.
+
+1. Choose 141 cm in Overlap. A spans [20,175), B spans [125,260) and C ends at 110. A and B intersect. The same height is not a solution for all presets.
+2. In [Saved.tsx](app/Saved.tsx), follow the saved check into an empty HTTP PUT. Inspect the request in a browser. Why send a preset and a height? The validator can enumerate three presets and 301 heights. Arbitrary source would create an unbounded input space and could contain personal text.
+3. In [slices.ts](lib/slices.ts), read the host, origin, body and parameter checks. In [store.ts](lib/store.ts), step through the single-document upsert. The unique ID for this position is `v1:overlap:141`. See how a retry leaves the first save time unchanged.
+4. Read the list from the database. The compound index supports sorting by time and breaking ties by ID. A matching single-position cache entry can avoid the document lookup for two minutes. The client still reconstructs a fresh draft. Editing invalidates the replay message by revision.
+
+### Explain the evidence
+
+**Why does concurrent saving create one record?** Every request targets the same indexed ID. A single-document write initializes the fields only on insertion. Compare the 201 and 200 responses with an independent document count. A duplicate-key race is treated as a repeat only after checking for the matching document.
+
+**What did the experiment measure?** The [live test](tests/archive-live.ts) ran 16 simultaneous local requests for the same key with one temporary MongoDB process. It found one creation, 15 repeats and one stored document. That establishes the result for this workload. It does not establish high throughput, replication safety or exactly-once delivery.
+
+**Would a cache always help?** For a catalog of 903 positions, a single indexed lookup may be simpler. A miss adds a round trip. Measure latency distributions and hit rate under representative read patterns before deciding. A stale cache is possible after resetting the database. Namespace it by instance and geometry edition in a larger system.
+
+**What breaks if the cache stops?** Trace the connection error to the database fallback. Simulate a malformed entry in [the tests](tests/slices.test.ts). A cache miss with an unavailable database returns HTTP 503. Saved positions never replace a checked score. An unavailable local archive must not block the rest of the exercise.
+
+### Practice before an interview
+
+- Reproduce the browser exercise from the README and sketch both a cold and warm read. Show that a page refresh loses the tab history but preserves saved cuts.
+- Set the wrong cache port and compare the replay status. Then disable the database port and verify that Review still works in memory. Explain why Next may expose an empty request body as a readable stream.
+- Add pagination to the recent list. Test a tie in save times and verify that no keys are lost or repeated. Explain why a timestamp-only cursor is insufficient.
+- Design a shared service on paper. Discuss authentication, authorization scoped by tenant, tenant-specific indexes, retention and how to keep cache entries isolated. Keep this exercise on loopback.
+
+Read [MongoDB atomicity](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/), [Node driver indexes](https://www.mongodb.com/docs/drivers/node/current/indexes/), [Redis client connections](https://redis.io/docs/latest/develop/clients/nodejs/connect/) and [Garnet setup](https://microsoft.github.io/garnet/docs/getting-started).
+
+## Practice and geometry
+
 This example explores a problem in interactive software. How can a text editor, a graphical model and an asynchronous checker keep describing the same work? The activity uses invented blocks. It measures whether a plane intersects a requested set of blocks. It does not measure aptitude, diagnose anything or validate an assessment.
 
 Before discussing it, run the exercise, change a rule yourself, explain the failure in a test and fix it. Describe your own contribution accurately.
