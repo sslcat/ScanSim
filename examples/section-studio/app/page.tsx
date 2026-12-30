@@ -1,19 +1,29 @@
 "use client";
 
-import {useEffect,useReducer,useRef,useState} from "react";
+import {useEffect,useCallback,useRef,useState} from "react";
 import {letters,parse,replaceToken,type Label} from "../lib/program.ts";
 import {lessons,type ResponseBody} from "../lib/lessons.ts";
-import {fresh,file,canReview,update} from "../lib/workspace.ts";
+import {file,canReview,type Action} from "../lib/workspace.ts";
 import {Source} from "./Source";
 import {World,colors} from "./World";
 import {HeightControl} from "./HeightControl";
+import {Provider,useDispatch,useSelector} from "react-redux";
+import {makeStore,practice,practiceChanged,type Store} from "../lib/session.ts";
+import {History} from "./History";
 import {Saved} from "./Saved";
 
 const labelText=(x:Label[])=>x.length?x.join(" + "):"none";
 const fill=(id:Label)=>({backgroundColor:colors[id]});
 
 export default function Studio(){
-  const [s,dispatch]=useReducer(update,undefined,fresh);
+  const [store]=useState(makeStore);
+  return <Provider store={store}><Workspace/></Provider>;
+}
+
+function Workspace(){
+  const s=useSelector(practice);
+  const send=useDispatch<Store["dispatch"]>();
+  const dispatch=useCallback((action:Action)=>{send(practiceChanged(action))},[send]);
   const [panel,setPanel]=useState<"practice"|"review">("practice");
   const [opened,setOpened]=useState<{path:string;revision:number}>();
   const source=file(s),lesson=lessons[s.index]!;
@@ -127,21 +137,7 @@ export default function Studio(){
           </section>
         </aside>
       </div>:<section className="card review">
-        <div className="row"><h2>Attempt history</h2><small>Last 30 · This tab only</small></div>
-        {!s.past.length&&<p>Check a slice in Practice to see its result here.</p>}
-        {s.past.map((item,index)=>{
-          const f=item.feedback;
-          return <div className="trial" key={item.revision}>
-            <strong>{lessons.find(x=>x.slug===item.slug)!.title} <small>v{item.revision}</small></strong>
-            <span>{f.height} cm</span><span>Cut {labelText(f.intersected)}</span>
-            <span className={f.correct?"yes":""}>{f.correct?"Correct":
-              [f.missing.length?"Missed "+labelText(f.missing):"",f.extra.length?"Extra "+labelText(f.extra):""].filter(Boolean).join(" · ")}</span>
-            <button aria-label={"Replay attempt "+(s.past.length-index)} onClick={()=>{
-              dispatch({type:"restore",item});setPanel("practice")
-            }}>Replay</button>
-          </div>;
-        })}
-        <p>Replay replaces the current draft of that exercise. Rechecking records a new attempt.</p>
+        <History replay={item=>{dispatch({type:"restore",item});setPanel("practice")}}/>
         <Saved last={current} restore={(item,path)=>{
           setOpened({path,revision:s.revision+1});
           dispatch({type:"restore",item});setPanel("practice")

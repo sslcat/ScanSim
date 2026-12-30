@@ -1,0 +1,26 @@
+[
+  {
+    "name": "chrome",
+    "version": "159.0.8154.113",
+    "result": "Compared with latest · Overlap\n90 → 141 cm(+51 cm)\nEntered B\nLeft C\nClear comparison",
+    "desktop": 1290,
+    "mobile": 375,
+    "hiddenResultCompared": true,
+    "keyboard": true,
+    "restored": 90,
+    "isolatedAfterReload": true,
+    "errors": []
+  },
+  {
+    "name": "firefox",
+    "version": "162.0",
+    "result": "Compared with latest · Overlap\n90 → 141 cm(+51 cm)\nEntered B\nLeft C\nClear comparison",
+    "desktop": 1290,
+    "mobile": 375,
+    "hiddenResultCompared": true,
+    "keyboard": true,
+    "restored": 90,
+    "isolatedAfterReload": true,
+    "errors": []
+  }
+]

@@ -24,10 +24,24 @@ Open [localhost](http://127.0.0.1:3000). If that port is occupied, use `npm star
 ```sh
 npx playwright install firefox
 npm run browser
+npm run controls
+npm run review
 npm run benchmark
 ```
 
 The commands start their own temporary loopback server and close it on completion. New output goes to the ignored `scratch/` folder. Browser verification needs WebGL 2. The app itself has a 2D fallback when the browser cannot create a context.
+
+## Comparing two slices
+
+I wanted the review screen to explain why a different height changed the result. Check the initial Overlap exercise at 90 cm, move to 141 cm and check again. Open Review and choose Compare on the first attempt. The plane moved up 51 cm, entered B and left C. Choosing Needs revision hides the correct row while retaining it as the comparison target.
+
+![Chrome showing a comparison between the first attempt and the latest result for the same exercise](results/chrome-review.png)
+
+[Phone layout in Firefox](results/firefox-review-mobile.png) · [Playwright observations](results/review.json) · [Practice guide](STUDY.md#comparing-attempts)
+
+Each mounted editor gets a separate Redux Toolkit store. The [session slice](lib/session.ts) passes edits and score responses to the existing geometry workspace reducer. Only scored revisions enter the list. A selector compares a pinned revision with the newest result for that exercise across the retained 30 checks. It drops the pin when that revision expires. The [React view](app/History.tsx) uses Bootstrap layout utilities for wrapping controls and feedback. A refresh starts a new practice session. Enabling MongoDB adds an independent archive of preset positions, without saving the local review history.
+
+Run `npm run review` after building. Playwright exercises the same production server in Chrome and Firefox with a real scoring request, keyboard selection, filtering, replay and a fresh load. The tests include a different exercise as the most recent item to catch accidental comparisons across layouts.
 
 ## Moving the plane one centimeter
 
@@ -156,7 +170,7 @@ This is a local practice tool. Answers are intentionally discoverable. It has no
 
 ## Verification and measurements
 
-The 35 automated tests cover [the studio](tests/studio.test.ts) and [slice storage](tests/slices.test.ts). They include all 903 integer-height and activity combinations checked against three independently calculated intervals. The [browser run](results/browsers.json) exercised a mesh click, source navigation, invalid edits, keyboard movement, switching files during scoring, network failure and retry, replay, mobile layout, WebGL context loss and invalid input in Chrome 159 and Firefox 162. Both browsers ran locally through Playwright.
+The 40 automated tests cover [review state](tests/session.test.ts), [the studio](tests/studio.test.ts) and [slice storage](tests/slices.test.ts). They include all 903 integer-height and activity combinations checked against three independently calculated intervals. The [browser run](results/browsers.json) exercised a mesh click, source navigation, invalid edits, keyboard movement, switching files during scoring, network failure and retry, replay, mobile layout, WebGL context loss and invalid input in Chrome 159 and Firefox 162. Both browsers ran locally through Playwright.
 
 I compared resampling every wall on every move with caching the eight possible input layouts and clipping at the requested height. Before timing, both paths produced identical XYZ arrays for 120 cases. Windows 11, Intel Core Ultra 5 225U, Node 24.22.2, Next.js 16.5.2, Three.js 0.187.0. [Raw observations](results/benchmark.json) and [benchmark script](tests/benchmark.ts).
 

@@ -15,17 +15,21 @@
     "browser": "node tests/browser.ts",
     "archive": "node tests/archive-live.ts",
     "benchmark": "node tests/benchmark.ts",
-    "controls": "node tests/controls.ts"
+    "controls": "node tests/controls.ts",
+    "review": "node tests/review.ts"
   },
   "dependencies": {
     "@codemirror/commands": "6.11.2",
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.44.3",
     "@redis/client": "6.4.0",
+    "@reduxjs/toolkit": "2.17.0",
+    "bootstrap": "5.3.9",
     "mongodb": "8.0.0",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-redux": "9.3.3",
     "three": "0.187.0"
   },
   "devDependencies": {

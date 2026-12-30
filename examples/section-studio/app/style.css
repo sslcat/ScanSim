@@ -115,3 +115,17 @@ footer{margin:17px 3px 25px;font-size:12px}
 
 slice-stepper{display:flex;min-width:180px;flex:1}
 @media(max-width:560px){.measure{display:grid;grid-template-columns:1fr auto}.measure output{grid-row:1;grid-column:2}.measure slice-stepper,.measure .primary{grid-column:1 / -1}.measure input{max-width:100%}}
+
+.review button[aria-pressed=true]{background:#124d60;border-color:#124d60;color:white}
+.comparison{background:#e8f7f3;border-radius:10px;color:#15414b;font-size:14px}
+.comparison h2{font-size:19px;font-variant-numeric:tabular-nums}
+.comparison h2 span{color:#126556;font-size:15px}
+.comparison small{color:#305768}
+@media(max-width:720px){
+  .review .trial>div:last-child{grid-column:1/-1}
+}
+.review button[aria-pressed]{transition:none}
+@media(max-width:520px){
+ .comparison>div:first-child{flex-basis:100%}
+ .comparison button{margin-left:auto}
+}

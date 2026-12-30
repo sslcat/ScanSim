@@ -100,3 +100,24 @@ Local medians for 120 input pairs were 2.0058 ms for regeneration plus clipping 
 ## References
 
 [CodeMirror changes](https://codemirror.net/examples/change/) · [CodeMirror guide](https://codemirror.net/docs/guide/) · [React effects](https://react.dev/reference/react/useEffect) · [Three.js raycasting](https://threejs.org/docs/pages/Raycaster.html) · [Next.js route handlers](https://nextjs.org/docs/app/getting-started/route-handlers) · [Playwright browsers](https://playwright.dev/docs/browsers)
+
+
+## Comparing attempts
+
+Start with a small question. What changed between two cuts of the same geometry? The right-hand result must still belong to that geometry even after you change exercises or filter the list.
+
+1. Check the first example before editing. Change 90 cm to 141 cm and check again. Switch to Isolation and check its default height. Compare the first attempt. Expect a change of +51 cm, with B entering and C leaving.
+2. In [app/page.tsx](app/page.tsx) follow the call to `makeStore`. It runs for each mounted studio. A module-level store could allow unrelated requests to share mutable session state during server rendering.
+3. In [lib/session.ts](lib/session.ts) trace `practiceChanged` to the existing reducer. A late HTTP response must still match the pending revision, source and lesson. No controller, promise or WebGL resource goes into Redux.
+4. Inspect the memoized `review` selector. A saved revision is a stable ID across inserts and filters. The displayed row number can change after eviction. The comparison uses the complete history before filtering and computes entered and exited blocks as set differences. The simple bounded scan checks at most 30 by 30 rows. For a larger history, index the latest revision by lesson on one pass.
+5. In [app/History.tsx](app/History.tsx) press Enter on Compare. Switch filters and replay a failed attempt. Explain which state lives in the store and why focus and canvas handles stay with components. Bootstrap utilities handle layout here. No JavaScript widget dependency is needed.
+
+**Debugging exercise.** Modify the selector to look at the first visible item. Run `node --test tests/session.test.ts`. Explain the failure when a successful result is filtered out. Restore the selector and check that the result clears after the 31st attempt evicts the original baseline.
+
+**Modification exercise.** Add a filter for one lesson with a clear button. Keep comparison stable across unrelated edits, cover stale identifiers, run the type check and build, then repeat the keyboard and 375 px browser run.
+
+**Interview question. Why move this data into Redux?** The editor, progress indicators and review panel all use the same versioned attempts. Redux Toolkit centralizes transitions and makes comparisons testable without mounting the WebGL renderer. Local state remains simpler for a single panel's transient controls.
+
+**Follow-up. What do the measurements prove?** The tests verify 90 to 141 cm, replay at 90 cm, a hidden comparison target and isolation after reload in two browsers. These are functional checks. They do not measure network throughput or the rendering cost of Redux.
+
+[Redux Toolkit in Next.js](https://redux.js.org/usage/nextjs) · [Reducer and store tests](https://redux.js.org/usage/writing-tests) · [Bootstrap CSS options](https://getbootstrap.com/docs/5.3/getting-started/contents/) · [Playwright locators](https://playwright.dev/docs/locators)
