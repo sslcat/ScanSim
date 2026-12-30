@@ -6,6 +6,7 @@ import {lessons,type ResponseBody} from "../lib/lessons.ts";
 import {fresh,file,canReview,update} from "../lib/workspace.ts";
 import {Source} from "./Source";
 import {World,colors} from "./World";
+import {HeightControl} from "./HeightControl";
 import {Saved} from "./Saved";
 
 const labelText=(x:Label[])=>x.length?x.join(" + "):"none";
@@ -83,8 +84,7 @@ export default function Studio(){
             <div className="tool">
               <div className="measure">
                 <label htmlFor="height">Slice height</label>
-                <input type="range" min="0" max="300" step="1" value={scene.height} id="height"
-                  onChange={e=>edit(replaceToken(source,scene.slice,e.target.valueAsNumber))}/>
+                <HeightControl cm={scene.height} change={value=>edit(replaceToken(source,scene.slice,value))}/>
                 <output htmlFor="height">{scene.height} cm</output>
                 <button className="primary" disabled={!!s.pending||!unchanged||!!answer}
                   onClick={check}>{s.pending?"Checking…":answer?"Checked":"Check slice"}</button>

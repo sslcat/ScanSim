@@ -1,5 +1,25 @@
 # Understanding Section Studio
 
+## The height control
+
+Start with the first exercise at 140 cm. Focus the slider, press Tab, then Enter. Read 141 cm in the output and the source. Use the button to score the answer. Switch to Review, then Practice, and repeat the edit.
+
+- In `app/HeightControl.tsx`, a slot is a placeholder in the shadow tree. It displays a child of the host without moving the real input. The label and form control stay in the document together. The open root allows inspection in developer tools.
+- The browser implements bounds, a numeric step and keyboard actions for the range. A script calling stepUp or stepDown must also signal a change. The input listener passes the number into React. Trace the change through replaceToken in `app/page.tsx` and the reducer in `lib/workspace.ts`. A revision change invalidates the prior score.
+- The adjacent buttons keep their place in the tab order at the endpoints. They announce unavailability. The native range clamps steps to its bounds. Reaching a limit produces no change event. Keep the disabled explanation and behavior consistent.
+- An observer handles a change from the editor, which can update the value without moving the slider directly. Review and Practice remove and reconnect the control. The observer and input listener are released on disconnect.
+- At a narrow width the readout sits beside the label, leaving the next row for the range. The tests check each target against a 24 CSS pixel floor. Review the [target size guidance](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) and the visible focus indicator in the screenshots.
+
+### Practice and interview questions
+
+**What goes wrong if the shadow tree creates its own input?** The old label would point at a different element and any pre-hydration focus or value could be lost. Show the input in the raw response, then locate the same input after the custom element registers.
+
+**What does zero automated violations mean?** The scanner reported none on the selected row under four test conditions. It also reported two incomplete rules. Try magnification, a screen reader and forced colors before drawing broader conclusions. In particular, check spoken button names and whether updates to the readout are announced too frequently.
+
+**How would you debug a step that changes the number but leaves the scene stale?** Compare the native value, emitted input event, source line and current revision. Temporarily disable the event dispatch. The production-browser test should fail when it waits for the new source line.
+
+**What would you change next?** Add a five-centimeter step mode. Derive both accessible names from the step, test a starting value that falls between steps and preserve native arrow behavior. Run both test suites and describe the tradeoff between fast jumps and precision.
+
 ## Saving and reopening a cut
 
 A bookmark describes where to look. A score describes what happened there. The archive preserves the bookmark so a user can try again after reloading. It deliberately leaves the score and solved flags out of the database.

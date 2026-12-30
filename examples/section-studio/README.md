@@ -29,6 +29,32 @@ npm run benchmark
 
 The commands start their own temporary loopback server and close it on completion. New output goes to the ignored `scratch/` folder. Browser verification needs WebGL 2. The app itself has a 2D fallback when the browser cannot create a context.
 
+## Moving the plane one centimeter
+
+A wide slider works well with a mouse. At phone width, hitting 141 cm instead of 140 can take several attempts. I added two step buttons and kept the keyboard controls of a native range input.
+
+![Chrome with keyboard focus on the increase button at 141 cm](results/chrome-height.png)
+
+[Small-screen view in Firefox](results/firefox-narrow-height.png) · [Recorded results](results/controls.json) · [Design decisions and exercises](STUDY.md#the-height-control)
+
+The server renders the label, slider and output. After hydration, a custom element puts the original slider between two buttons in an open shadow root. The label stays associated with the input. A step reaches the same source editor and scoring code as a drag. Removing the element disconnects its observer.
+
+Run `npm run controls` after the production build and Playwright browser setup. To reproduce the complete sequence from this folder with Chrome installed:
+
+```sh
+npm ci --ignore-scripts
+npx playwright install firefox
+npm run check
+npm test
+npm run build
+npm run browser
+npm run controls
+```
+
+The Chrome and Firefox tests check bounds, focus, keyboard controls, editor synchronization, unmounting, remounting and scoring. At widths of 360 and 1,320 CSS pixels, each axe-core 4.14.1 check of the control row passed 12 rules and reported zero violations. Two rules needed manual review in each run, covering contrast and label matching. The tests separately check the accessible names and calculated foreground/background contrast of the two step buttons, readout and score button. Ratios in the tested state ranged from 5.85 to 8.43. See the [test](tests/controls.ts) for the scope. Full-page conformance and screen-reader behavior remain unverified.
+
+The test uses the [Playwright accessibility workflow](https://playwright.dev/docs/accessibility-testing). The control uses [HTML slots](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/slot), the [custom element lifecycle](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements) and the [native slider keyboard pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/).
+
 ### Two-minute walkthrough
 
 1. In **Overlap**, check the initial height. A and C intersect the plane. The result identifies B as missing and C as extra.

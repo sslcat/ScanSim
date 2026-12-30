@@ -14,7 +14,8 @@
     "test": "node --test tests/*.test.ts",
     "browser": "node tests/browser.ts",
     "archive": "node tests/archive-live.ts",
-    "benchmark": "node tests/benchmark.ts"
+    "benchmark": "node tests/benchmark.ts",
+    "controls": "node tests/controls.ts"
   },
   "dependencies": {
     "@codemirror/commands": "6.11.2",
@@ -28,6 +29,7 @@
     "three": "0.187.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

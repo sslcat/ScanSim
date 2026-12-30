@@ -1,0 +1,108 @@
+[
+  {
+    "version": "159.0.8154.113",
+    "name": "chrome",
+    "scope": ".measure",
+    "steps": [
+      0,
+      1,
+      300,
+      299,
+      300,
+      140,
+      141
+    ],
+    "controlInServerHTML": true,
+    "keyboard": true,
+    "remount": true,
+    "scoring": true,
+    "tests": [
+      {
+        "width": 1320,
+        "contrast": [
+          8.43,
+          8.43,
+          5.85,
+          6.31
+        ],
+        "axe": "4.14.1",
+        "rulesPassed": 12,
+        "violations": 0,
+        "incomplete": [
+          "color-contrast",
+          "label-content-name-mismatch"
+        ]
+      },
+      {
+        "width": 360,
+        "contrast": [
+          8.43,
+          8.43,
+          5.85,
+          6.31
+        ],
+        "axe": "4.14.1",
+        "rulesPassed": 12,
+        "violations": 0,
+        "incomplete": [
+          "color-contrast",
+          "label-content-name-mismatch"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "version": "162.0",
+    "name": "firefox",
+    "scope": ".measure",
+    "steps": [
+      0,
+      1,
+      300,
+      299,
+      300,
+      140,
+      141
+    ],
+    "controlInServerHTML": true,
+    "keyboard": true,
+    "remount": true,
+    "scoring": true,
+    "tests": [
+      {
+        "width": 1320,
+        "contrast": [
+          8.43,
+          8.43,
+          5.85,
+          6.31
+        ],
+        "axe": "4.14.1",
+        "rulesPassed": 12,
+        "violations": 0,
+        "incomplete": [
+          "color-contrast",
+          "label-content-name-mismatch"
+        ]
+      },
+      {
+        "width": 360,
+        "contrast": [
+          8.43,
+          8.43,
+          5.85,
+          6.31
+        ],
+        "axe": "4.14.1",
+        "rulesPassed": 12,
+        "violations": 0,
+        "incomplete": [
+          "color-contrast",
+          "label-content-name-mismatch"
+        ]
+      }
+    ],
+    "errors": []
+  }
+]

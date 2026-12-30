@@ -112,3 +112,6 @@ footer{margin:17px 3px 25px;font-size:12px}
 .saved [role=status]{font-size:14px;color:#18594c}
 .saved .row{flex-wrap:wrap;gap:6px}
 @media(max-width:680px){.saved [role=status]{display:block;margin:0 20px 12px}}
+
+slice-stepper{display:flex;min-width:180px;flex:1}
+@media(max-width:560px){.measure{display:grid;grid-template-columns:1fr auto}.measure output{grid-row:1;grid-column:2}.measure slice-stepper,.measure .primary{grid-column:1 / -1}.measure input{max-width:100%}}
